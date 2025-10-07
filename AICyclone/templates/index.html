@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Cyclone - Intelligent Assistant</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    
+    <!-- Meta tags -->
+    <meta name="description" content="AI-Cyclone - Your intelligent assistant for chat, search, code, math, and more">
+    <meta name="author" content="AI-Cyclone Team">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌪️</text></svg>">
+</head>
+<body data-theme="dark">
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="/static/logo.jpg" alt="AI-Cyclone" class="logo-icon-img">
+                    <div class="logo-text">Cyclone-Intelligent</div>
+                </div>
+                <button id="new-chat-btn" class="new-chat-btn">
+                    <i class="fas fa-plus"></i>
+                    New Chat
+                </button>
+            </div>
+            
+            <div class="sidebar-content">
+                <div class="section-title">AI MODES</div>
+                <ul class="mode-list">
+                    <li class="mode-item">
+                        <a href="#" class="mode-link active" data-mode="chat">
+                            <div class="mode-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div class="mode-info">
+                                <div class="mode-name">Chat</div>
+                                <div class="mode-description">Natural conversation</div>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="mode-item">
+                        <a href="#" class="mode-link" data-mode="search">
+                            <div class="mode-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <div class="mode-info">
+                                <div class="mode-name">Search</div>
+                                <div class="mode-description">Internet search</div>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="mode-item">
+                        <a href="#" class="mode-link" data-mode="code">
+                            <div class="mode-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div class="mode-info">
+                                <div class="mode-name">Code</div>
+                                <div class="mode-description">Programming help</div>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="mode-item">
+                        <a href="#" class="mode-link" data-mode="math">
+                            <div class="mode-icon">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <div class="mode-info">
+                                <div class="mode-name">Math</div>
+                                <div class="mode-description">Calculations</div>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="mode-item">
+                        <a href="#" class="mode-link" data-mode="voice">
+                            <div class="mode-icon">
+                                <i class="fas fa-microphone"></i>
+                            </div>
+                            <div class="mode-info">
+                                <div class="mode-name">Voice Assistance</div>
+                                <div class="mode-description">Speech interface</div>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="mode-item">
+                        <a href="#" class="mode-link" data-mode="files">
+                            <div class="mode-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="mode-info">
+                                <div class="mode-name">Files</div>
+                                <div class="mode-description">Document analysis</div>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="mode-item">
+                        <a href="#" class="mode-link" data-mode="assistant">
+                            <div class="mode-icon">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <div class="mode-info">
+                                <div class="mode-name">Assistant</div>
+                                <div class="mode-description">Personal tasks</div>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="section-title">SETTINGS</div>
+                <ul class="mode-list">
+                    <li class="mode-item">
+                        <a href="#" class="mode-link" id="settings-btn">
+                            <div class="mode-icon">
+                                <i class="fas fa-cog"></i>
+                            </div>
+                            <div class="mode-info">
+                                <div class="mode-name">Settings</div>
+                                <div class="mode-description">Preferences</div>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-top">
+                    <div class="mode-badge">
+                        <i class="fas fa-comments"></i>
+                        <span>Chat</span>
+                    </div>
+                    <div class="ai-status">AI Ready</div>
+                </div>
+                <h1 class="mode-title">Chat Mode</h1>
+                <p class="mode-subtitle">Natural conversation with Cyclone-Intelligent 7.0</p>
+            </header>
+            
+            <div class="chat-container" id="chat-container">
+                <div class="chat-messages" id="chat-messages">
+                    <!-- Messages will be added here dynamically -->
+                </div>
+                
+                <!-- File Upload Area (for Files mode) -->
+                <div id="file-upload-area" class="file-upload-area" style="display: none;">
+                    <i class="fas fa-cloud-upload-alt" style="font-size: 48px; color: var(--accent-primary); margin-bottom: 16px;"></i>
+                    <h3>Upload a File</h3>
+                    <p>Click here or drag and drop files to analyze</p>
+                    <p style="font-size: 12px; margin-top: 8px;">Supported: TXT, JSON, MD (Max 16MB)</p>
+                </div>
+
+                <!-- Voice Mode Interface -->
+                <div id="voice-interface" class="voice-interface" style="display: none;">
+                    <!-- Header Controls -->
+                    <div class="voice-header">
+                        <button class="back-btn" id="voice-back-btn">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <button class="menu-btn" id="voice-menu-btn">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
+
+                    <!-- Status Text -->
+                    <div class="voice-status-header" id="voice-status-text">
+                        Cyclone-Intelligent is ready...
+                    </div>
+
+                    <!-- Animated Orb -->
+                    <div class="voice-orb-container">
+                        <div class="voice-orb">
+                            <div class="voice-orb-inner"></div>
+                        </div>
+                        <div class="listening-waves" id="listening-waves">
+                            <div class="wave"></div>
+                            <div class="wave"></div>
+                            <div class="wave"></div>
+                        </div>
+                    </div>
+
+                    <!-- Text Display -->
+                    <div class="voice-text-display empty" id="voice-text-display">
+                        Say something or ask a question...
+                    </div>
+
+                    <!-- Bottom Controls -->
+                    <div class="voice-bottom-controls">
+                        <button class="voice-side-btn" id="keyboard-btn" title="Switch to text mode">
+                            <i class="fas fa-keyboard"></i>
+                        </button>
+                        
+                        <button class="voice-main-btn" id="main-voice-btn" title="Start/Stop Listening">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        
+                        <button class="voice-side-btn" id="speaker-btn" title="Speak last response">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="chat-input-container">
+                    <div class="input-wrapper">
+                        <div class="input-actions">
+                            <button class="input-btn" id="file-btn" title="Upload File">
+                                <i class="fas fa-paperclip"></i>
+                            </button>
+                            <button class="input-btn" id="voice-btn" title="Voice Input">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                        </div>
+                        
+                        <textarea 
+                            id="chat-input" 
+                            class="chat-input" 
+                            placeholder="Type your message..."
+                            rows="1"
+                        ></textarea>
+                        
+                        <button id="send-btn" class="send-btn" title="Send Message">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal-overlay" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Settings</h2>
+                <button class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="setting-group">
+                <label class="setting-label">Theme</label>
+                <p class="setting-description">Choose between dark and light mode</p>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="theme-toggle">
+                    <span class="slider"></span>
+                </label>
+                <span style="margin-left: 12px; font-size: 14px; color: var(--text-muted);">Light Mode</span>
+            </div>
+            
+            <div class="setting-group">
+                <label class="setting-label">Voice Features</label>
+                <p class="setting-description">Enable automatic voice responses</p>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="voice-toggle">
+                    <span class="slider"></span>
+                </label>
+                <span style="margin-left: 12px; font-size: 14px; color: var(--text-muted);">Auto-speak Responses</span>
+            </div>
+            
+            <!-- Voice selector will be dynamically added here by JavaScript -->
+            
+            <div class="setting-group">
+                <label class="setting-label">About Cyclone-Intelligent 7.0</label>
+                <p class="setting-description">
+                    Cyclone-Intelligent 7.0 is an intelligent assistant designed to help you with various tasks including
+                    natural conversations, internet search, code assistance, mathematical calculations, file analysis,
+                    and personal organization. Built with Flask and modern web technologies.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Hidden File Input -->
+    <input type="file" id="file-input" style="display: none;" accept=".txt,.json,.md,.pdf,.doc,.docx">
+    
+    <!-- JavaScript -->
+    <script src="/static/js/app.js"></script>
+    
+    <script>
+        // Additional JavaScript for file button
+        document.getElementById('file-btn').addEventListener('click', () => {
+            document.getElementById('file-input').click();
+        });
+        
+        // Voice button - activate voice input
+        document.getElementById('voice-btn').addEventListener('click', () => {
+            if (window.aiCyclone) {
+                window.aiCyclone.setActiveMode('voice');
+            }
+        });
+    </script>
+
+
+    
+</body>
+</html>
